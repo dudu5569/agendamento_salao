@@ -18,11 +18,11 @@ create table servicos(
 
 create table pagamentos(
     id int AUTO_INCREMENT,
-    id_servico int NOT NULL,
-    valor_servico DECIMAL(5,2) not null,
+    id_agendamento int NOT NULL,
+    valor_agendamento DECIMAL(5,2) not null,
     status_pagamento varchar(50) not null,
     PRIMARY KEY(id),
-    FOREIGN KEY (id_servico) REFERENCES servicos(id)
+    FOREIGN KEY (id_agendamento) REFERENCES agendamentos(id)
     on delete cascade
     on update cascade
 );
@@ -57,3 +57,5 @@ insert into usuarios (usuario, senha, nome_usuario) values ("admin", "$2y$10$XvE
 , "duh");
 
 SELECT * from usuarios;
+
+drop table pagamentos;

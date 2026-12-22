@@ -1,9 +1,8 @@
-
 <?php
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
-    header("Location: login.php");
+    header("Location: ../index.php");
     exit;
 }
 
@@ -60,6 +59,7 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Administrador';
                             <th>ID</th>
                             <th>Agendamento</th>
                             <th>Valor</th>
+                            <th>Status do pagamento</th>
                             <th>Forma de pagamento</th>
                             <th>Data</th>
                             <th>Ações</th>
@@ -71,10 +71,34 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Administrador';
                             <td>1</td>
                             <td>#1 - João</td>
                             <td>R$ 35,00</td>
+                            <td>
+                                <span class="badge bg-success">Concluído</span>
+                            </td>
                             <td>Pix</td>
                             <td>18/12/2026</td>
                             <td>
                                 <a href="formularios/pagamento_editar.php?id=1" class="btn-action btn-edit">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+
+                                <button type="button" class="btn-action btn-delete"
+                                    onclick="confirmarRemocao()">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>#2 - Carlos</td>
+                            <td>R$ 50,00</td>
+                            <td>
+                                <span class="badge bg-warning text-dark">Pendente</span>
+                            </td>
+                            <td>Dinheiro</td>
+                            <td>21/12/2026</td>
+                            <td>
+                                <a href="formularios/pagamento_editar.php?id=2" class="btn-action btn-edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
 
@@ -98,3 +122,4 @@ $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Administrador';
 <script src="../assets/js/admin.js"></script>
 </body>
 </html>
+```

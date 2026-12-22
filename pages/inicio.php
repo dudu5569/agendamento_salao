@@ -3,10 +3,11 @@
 require_once '../config/conection.php';
 require_once '../actions/usuarios.php';
 require_once '../actions/agendamentos.php';
+require_once '../actions/pagamentos.php';
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
-    header("Location: login.php");
+    header("Location: ../index.php");
     exit;
 }
 
@@ -17,6 +18,11 @@ $totalUser =  $qntduser->quant_usuarios();
 
 $qntdagen = new agendamentos;
 $totalAgend = $qntdagen->quant_agend_hoje();
+
+$agendPend = $qntdagen->agend_pend_hoje();
+
+$pagamentos_hoje = new pagamentos;
+$total_pag_hoje = $pagamentos_hoje->quant_pag_hoje();
 
 ?>
 
@@ -123,7 +129,7 @@ $totalAgend = $qntdagen->quant_agend_hoje();
                         <i class="bi bi-currency-dollar card-icon"></i>
                     </div>
 
-                    <h3>R$ --</h3>
+                    <h3>R$ <?= htmlspecialchars($total_pag_hoje) ?></h3>
                     <small class="text-muted">Total recebido hoje</small>
                 </div>
             </div>
@@ -135,7 +141,7 @@ $totalAgend = $qntdagen->quant_agend_hoje();
                         <i class="bi bi-list-check card-icon"></i>
                     </div>
 
-                    <h3>--</h3>
+                    <h3><?= htmlspecialchars($agendPend) ?></h3>
                     <small class="text-muted">Agendamentos Pendentes Hoje</small>
                 </div>
             </div>
